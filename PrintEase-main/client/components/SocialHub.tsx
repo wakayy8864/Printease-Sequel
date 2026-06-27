@@ -63,6 +63,7 @@ export default function SocialHub() {
   // Customer reviews
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState("");
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
   // Feedback submission
@@ -106,11 +107,12 @@ export default function SocialHub() {
   };
 
   const handleSubmitReview = () => {
-    if (rating === 0) return;
+    if (rating === 0 || !reviewComment.trim()) return;
     setReviewSubmitted(true);
     setTimeout(() => {
       setReviewSubmitted(false);
       setRating(0);
+      setReviewComment("");
     }, 2500);
   };
 
@@ -252,55 +254,69 @@ export default function SocialHub() {
                   </div>
                 </div>
 
-                <div className="bg-purple-50 rounded-xl p-6 border-2 border-purple-200 flex flex-col items-center justify-center text-center min-h-[220px]">
+                <div className="bg-purple-50 rounded-xl p-6 border-2 border-purple-200">
                   {reviewSubmitted ? (
-                    <>
+                    <div className="flex flex-col items-center justify-center text-center py-8">
                       <Check className="w-10 h-10 text-green-600 mb-3" />
                       <p className="font-semibold text-gray-900">
-                        Thanks for rating us!
+                        Thanks for your review!
                       </p>
                       <p className="text-sm text-gray-600 mt-1">
                         Your feedback helps us improve.
                       </p>
-                    </>
+                    </div>
                   ) : (
-                    <>
-                      <p className="font-semibold text-gray-900 mb-1">
-                        Rate your experience
-                      </p>
-                      <p className="text-sm text-gray-600 mb-4">
-                        Tap a star to leave a quick rating
-                      </p>
-                      <div className="flex gap-1 mb-5">
-                        {[1, 2, 3, 4, 5].map((i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            onClick={() => setRating(i)}
-                            onMouseEnter={() => setHoverRating(i)}
-                            onMouseLeave={() => setHoverRating(0)}
-                            aria-label={`Rate ${i} star${i > 1 ? "s" : ""}`}
-                          >
-                            <Star
-                              className={`w-8 h-8 transition ${
-                                i <= (hoverRating || rating)
-                                  ? "fill-yellow-400 text-yellow-400"
-                                  : "text-gray-300"
-                              }`}
-                            />
-                          </button>
-                        ))}
+                    <div className="space-y-4">
+                      <div>
+                        <p className="font-semibold text-gray-900 mb-1">
+                          Rate your experience
+                        </p>
+                        <p className="text-sm text-gray-600 mb-3">
+                          Tap a star to rate
+                        </p>
+                        <div className="flex gap-1">
+                          {[1, 2, 3, 4, 5].map((i) => (
+                            <button
+                              key={i}
+                              type="button"
+                              onClick={() => setRating(i)}
+                              onMouseEnter={() => setHoverRating(i)}
+                              onMouseLeave={() => setHoverRating(0)}
+                              aria-label={`Rate ${i} star${i > 1 ? "s" : ""}`}
+                            >
+                              <Star
+                                className={`w-8 h-8 transition ${
+                                  i <= (hoverRating || rating)
+                                    ? "fill-yellow-400 text-yellow-400"
+                                    : "text-gray-300"
+                                }`}
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                          Your review
+                        </label>
+                        <textarea
+                          value={reviewComment}
+                          onChange={(e) => setReviewComment(e.target.value)}
+                          placeholder="Share your experience with our printing service..."
+                          rows={3}
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 resize-none"
+                        />
                       </div>
                       <button
                         type="button"
                         onClick={handleSubmitReview}
-                        disabled={rating === 0}
-                        className="px-6 py-2 bg-purple-600 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-700 transition flex items-center gap-2"
+                        disabled={rating === 0 || !reviewComment.trim()}
+                        className="w-full px-6 py-2 bg-purple-600 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-700 transition flex items-center justify-center gap-2"
                       >
                         <Send className="w-4 h-4" />
-                        Submit rating
+                        Submit review
                       </button>
-                    </>
+                    </div>
                   )}
                 </div>
               </div>
