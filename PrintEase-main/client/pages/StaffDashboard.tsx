@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import { BarChart3, TrendingUp, Users, ShoppingCart } from "lucide-react";
 import StaffHeader from "../components/StaffHeader";
 import {
@@ -49,8 +48,6 @@ const revenueData = [
 const COLORS = ["#7c3aed", "#ec4899", "#f59e0b", "#10b981"];
 
 export default function StaffDashboard() {
-  const navigate = useNavigate();
-
   const stats = [
     {
       label: "Total Orders This Week",
