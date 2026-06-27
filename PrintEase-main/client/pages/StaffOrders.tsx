@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { Printer, LogOut, Clock, AlertCircle, CheckCircle, Printer as PrinterIcon, X } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Clock, AlertCircle, CheckCircle, Printer as PrinterIcon, X } from "lucide-react";
+import StaffHeader from "../components/StaffHeader";
 
 interface StaffOrder {
   id: string;
@@ -62,18 +63,11 @@ const statusConfig = {
 };
 
 export default function Staff() {
-  const navigate = useNavigate();
   const [orders, setOrders] = useState<StaffOrder[]>(mockStaffOrders);
   const [selectedOrder, setSelectedOrder] = useState<StaffOrder | null>(null);
   const [filterStatus, setFilterStatus] = useState<string>("all");
   const [shopClosed, setShopClosed] = useState(false);
   const [closureReason, setClosureReason] = useState("");
-
-  const handleLogout = () => {
-    localStorage.removeItem("userRole");
-    localStorage.removeItem("userName");
-    navigate("/");
-  };
 
   const toggleShopClosure = () => {
     if (shopClosed) {
@@ -111,36 +105,8 @@ export default function Staff() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-              <Printer className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <span className="text-xl font-bold text-gray-900">Printease Orders</span>
-              <p className="text-xs text-gray-600">Order Management</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/staff"
-              className="px-4 py-2 text-gray-700 hover:text-gray-900 font-medium"
-            >
-              ← Back to Analytics
-            </Link>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-gray-900"
-            >
-              <LogOut className="w-5 h-5" />
-              Logout
-            </button>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-gray-100">
+      <StaffHeader title="Printease Orders" subtitle="Order Management" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Shop Closure Banner */}
