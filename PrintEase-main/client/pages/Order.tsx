@@ -99,19 +99,19 @@ export default function Order() {
             </div>
             <span className="text-xl font-bold text-gray-900">Printease</span>
           </Link>
-          <div className="flex items-center gap-4">
-            <Link to="/orders" className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-gray-900">
+          <nav className="flex items-center gap-3">
+            <Link to="/orders" className="flex items-center gap-2 px-6 py-3 text-gray-700 hover:text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition">
               <ShoppingCart className="w-5 h-5" />
-              Orders
+              Order History
             </Link>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-gray-900"
+              className="flex items-center gap-2 px-6 py-3 text-gray-700 hover:text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition"
             >
               <LogOut className="w-5 h-5" />
               Logout
             </button>
-          </div>
+          </nav>
         </div>
       </header>
 

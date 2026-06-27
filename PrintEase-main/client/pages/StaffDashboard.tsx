@@ -101,21 +101,27 @@ export default function StaffDashboard() {
               <p className="text-xs text-gray-600">Staff Dashboard</p>
             </div>
           </div>
-          <div className="flex items-center gap-4">
+          <nav className="flex items-center gap-3">
+            <Link
+              to="/staff"
+              className="px-6 py-3 text-gray-700 hover:text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition"
+            >
+              Dashboard
+            </Link>
             <Link
               to="/staff/orders"
-              className="px-4 py-2 text-gray-700 hover:text-gray-900 font-medium"
+              className="px-6 py-3 text-gray-700 hover:text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition"
             >
-              Order Management
+              Manage Orders
             </Link>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-gray-900"
+              className="flex items-center gap-2 px-6 py-3 text-gray-700 hover:text-gray-900 font-medium rounded-lg hover:bg-gray-100 transition"
             >
               <LogOut className="w-5 h-5" />
               Logout
             </button>
-          </div>
+          </nav>
         </div>
       </header>
 

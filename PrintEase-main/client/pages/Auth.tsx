@@ -34,7 +34,7 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 to-purple-100 flex">
       {/* Back Button */}
       <Link
         to="/"
