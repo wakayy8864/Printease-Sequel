@@ -183,10 +183,10 @@ export default function Index() {
             Join thousands of satisfied customers who trust Printease for their printing needs.
           </p>
           <Link
-            to="/register"
+            to="/order"
             className="inline-flex items-center gap-2 px-8 py-4 bg-white text-purple-600 rounded-lg hover:bg-gray-100 font-semibold text-lg transition"
           >
-            Create Account
+            Print Now
             <ArrowRight className="w-5 h-5" />
           </Link>
         </div>
