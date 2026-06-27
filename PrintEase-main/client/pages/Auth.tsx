@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Eye, EyeOff, Printer, ArrowLeft } from "lucide-react";
 
 type AuthMode = "login" | "register";
 
 export default function Auth() {
-  const [mode, setMode] = useState<AuthMode>("login");
+  const location = useLocation();
+  const initialMode: AuthMode = location.pathname === "/register" ? "register" : "login";
+  const [mode, setMode] = useState<AuthMode>(initialMode);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
