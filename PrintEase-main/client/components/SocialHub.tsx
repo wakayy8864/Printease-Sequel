@@ -45,6 +45,14 @@ const reviews: Review[] = [
     comment:
       "Great print quality on photo paper. Pickup queue was a little long on a Friday.",
   },
+  {
+    name: "Ravi K.",
+    initials: "RK",
+    rating: 5,
+    date: "3 days ago",
+    comment:
+      "Best printing service in town! The color accuracy is incredible and staff is very helpful.",
+  },
 ];
 
 type Tab = "reviews" | "feedback" | "contact";
@@ -126,7 +134,7 @@ export default function SocialHub() {
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <span className="inline-block px-4 py-1 bg-purple-100 text-purple-700 text-sm font-semibold rounded-full mb-4">
+          <span className="inline-block px-4 py-1 bg-purple-600 text-white text-sm font-semibold rounded-full mb-4">
             Stay Connected
           </span>
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
@@ -212,13 +220,13 @@ export default function SocialHub() {
                   </h3>
                   <div className="space-y-5">
                     {reviews.map((r) => (
-                      <div key={r.name} className="flex gap-3">
-                        <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-semibold flex items-center justify-center flex-shrink-0">
+                      <div key={r.name} className="flex gap-3 p-4 rounded-lg bg-purple-50 border border-purple-200">
+                        <div className="w-10 h-10 rounded-full bg-purple-600 text-white font-semibold flex items-center justify-center flex-shrink-0">
                           {r.initials}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-gray-900 text-sm">
+                            <span className="font-semibold text-purple-700 text-sm">
                               {r.name}
                             </span>
                             <span className="text-xs text-gray-400">
@@ -244,7 +252,7 @@ export default function SocialHub() {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 flex flex-col items-center justify-center text-center min-h-[220px]">
+                <div className="bg-purple-50 rounded-xl p-6 border-2 border-purple-200 flex flex-col items-center justify-center text-center min-h-[220px]">
                   {reviewSubmitted ? (
                     <>
                       <Check className="w-10 h-10 text-green-600 mb-3" />
@@ -287,8 +295,9 @@ export default function SocialHub() {
                         type="button"
                         onClick={handleSubmitReview}
                         disabled={rating === 0}
-                        className="px-6 py-2 bg-purple-600 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-700 transition"
+                        className="px-6 py-2 bg-purple-600 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-700 transition flex items-center gap-2"
                       >
+                        <Send className="w-4 h-4" />
                         Submit rating
                       </button>
                     </>
