@@ -55,7 +55,7 @@ const reviews: Review[] = [
   },
 ];
 
-type Tab = "reviews" | "feedback" | "contact";
+type Tab = "reviews" | "feedback" | "contact" | "about";
 
 export default function SocialHub() {
   const [tab, setTab] = useState<Tab>("reviews");
@@ -196,6 +196,7 @@ export default function SocialHub() {
             {[
               { id: "reviews" as Tab, label: `Reviews (${avgRating}★)` },
               { id: "feedback" as Tab, label: "Feedback" },
+              { id: "about" as Tab, label: "About Us" },
               { id: "contact" as Tab, label: "Contact us" },
             ].map((t) => (
               <button
