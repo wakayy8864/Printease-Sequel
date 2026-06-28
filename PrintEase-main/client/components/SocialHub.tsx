@@ -446,6 +446,74 @@ export default function SocialHub() {
                 </div>
               </div>
             )}
+
+            {/* About Us */}
+            {tab === "about" && (
+              <div className="max-w-3xl mx-auto">
+                <div className="space-y-8">
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                      About Printease
+                    </h3>
+                    <p className="text-gray-700 mb-4 leading-relaxed">
+                      Printease is Malaysia's premier online printing service dedicated to making professional printing accessible to everyone. We believe that quality printing shouldn't be complicated or expensive.
+                    </p>
+                    <p className="text-gray-700 leading-relaxed">
+                      Since our founding, we've helped thousands of customers bring their documents and designs to life with professional-grade prints. From students to businesses, we're committed to delivering excellence every time.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xl font-semibold text-gray-900 mb-4">
+                      Our Mission
+                    </h4>
+                    <p className="text-gray-700 leading-relaxed">
+                      To revolutionize the printing industry by providing fast, affordable, and high-quality printing services with unmatched customer support. We aim to make professional printing as simple as uploading a file.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xl font-semibold text-gray-900 mb-4">
+                      Why Choose Us?
+                    </h4>
+                    <ul className="space-y-3">
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Fast turnaround times — most orders ready in 2-4 hours</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Premium quality materials and professional equipment</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Competitive pricing with multiple payment options</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Excellent customer service with real-time order tracking</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Convenient pickup location in Shah Alam</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-purple-50 rounded-xl p-6 border border-purple-200">
+                    <h4 className="text-lg font-semibold text-gray-900 mb-4">
+                      Get to Know Our Team
+                    </h4>
+                    <p className="text-gray-700 mb-4">
+                      Our dedicated team of printing professionals is passionate about delivering exceptional results. With years of experience in the printing industry, we're committed to ensuring every order meets our high standards.
+                    </p>
+                    <p className="text-gray-700">
+                      Whether you have questions about your order or need advice on printing options, our friendly team is here to help. Reach out to us anytime!
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
