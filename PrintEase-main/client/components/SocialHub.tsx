@@ -45,9 +45,17 @@ const reviews: Review[] = [
     comment:
       "Great print quality on photo paper. Pickup queue was a little long on a Friday.",
   },
+  {
+    name: "Ravi K.",
+    initials: "RK",
+    rating: 5,
+    date: "3 days ago",
+    comment:
+      "Best printing service in town! The color accuracy is incredible and staff is very helpful.",
+  },
 ];
 
-type Tab = "reviews" | "feedback" | "contact";
+type Tab = "reviews" | "feedback" | "contact" | "about";
 
 export default function SocialHub() {
   const [tab, setTab] = useState<Tab>("reviews");
@@ -55,6 +63,7 @@ export default function SocialHub() {
   // Customer reviews
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState("");
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
   // Feedback submission
@@ -98,11 +107,12 @@ export default function SocialHub() {
   };
 
   const handleSubmitReview = () => {
-    if (rating === 0) return;
+    if (rating === 0 || !reviewComment.trim()) return;
     setReviewSubmitted(true);
     setTimeout(() => {
       setReviewSubmitted(false);
       setRating(0);
+      setReviewComment("");
     }, 2500);
   };
 
@@ -126,7 +136,7 @@ export default function SocialHub() {
     <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <span className="inline-block px-4 py-1 bg-purple-100 text-purple-700 text-sm font-semibold rounded-full mb-4">
+          <span className="inline-block px-4 py-1 bg-purple-600 text-white text-sm font-semibold rounded-full mb-4">
             Stay Connected
           </span>
           <h2 className="text-4xl font-bold text-gray-900 mb-4">
@@ -186,6 +196,7 @@ export default function SocialHub() {
             {[
               { id: "reviews" as Tab, label: `Reviews (${avgRating}★)` },
               { id: "feedback" as Tab, label: "Feedback" },
+              { id: "about" as Tab, label: "About Us" },
               { id: "contact" as Tab, label: "Contact us" },
             ].map((t) => (
               <button
@@ -212,13 +223,13 @@ export default function SocialHub() {
                   </h3>
                   <div className="space-y-5">
                     {reviews.map((r) => (
-                      <div key={r.name} className="flex gap-3">
-                        <div className="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-semibold flex items-center justify-center flex-shrink-0">
+                      <div key={r.name} className="flex gap-3 p-4 rounded-lg bg-purple-50 border border-purple-200">
+                        <div className="w-10 h-10 rounded-full bg-purple-600 text-white font-semibold flex items-center justify-center flex-shrink-0">
                           {r.initials}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-gray-900 text-sm">
+                            <span className="font-semibold text-purple-700 text-sm">
                               {r.name}
                             </span>
                             <span className="text-xs text-gray-400">
@@ -244,54 +255,69 @@ export default function SocialHub() {
                   </div>
                 </div>
 
-                <div className="bg-gray-50 rounded-xl p-6 border border-gray-200 flex flex-col items-center justify-center text-center min-h-[220px]">
+                <div className="bg-purple-50 rounded-xl p-6 border-2 border-purple-200">
                   {reviewSubmitted ? (
-                    <>
+                    <div className="flex flex-col items-center justify-center text-center py-8">
                       <Check className="w-10 h-10 text-green-600 mb-3" />
                       <p className="font-semibold text-gray-900">
-                        Thanks for rating us!
+                        Thanks for your review!
                       </p>
                       <p className="text-sm text-gray-600 mt-1">
                         Your feedback helps us improve.
                       </p>
-                    </>
+                    </div>
                   ) : (
-                    <>
-                      <p className="font-semibold text-gray-900 mb-1">
-                        Rate your experience
-                      </p>
-                      <p className="text-sm text-gray-600 mb-4">
-                        Tap a star to leave a quick rating
-                      </p>
-                      <div className="flex gap-1 mb-5">
-                        {[1, 2, 3, 4, 5].map((i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            onClick={() => setRating(i)}
-                            onMouseEnter={() => setHoverRating(i)}
-                            onMouseLeave={() => setHoverRating(0)}
-                            aria-label={`Rate ${i} star${i > 1 ? "s" : ""}`}
-                          >
-                            <Star
-                              className={`w-8 h-8 transition ${
-                                i <= (hoverRating || rating)
-                                  ? "fill-yellow-400 text-yellow-400"
-                                  : "text-gray-300"
-                              }`}
-                            />
-                          </button>
-                        ))}
+                    <div className="space-y-4">
+                      <div>
+                        <p className="font-semibold text-gray-900 mb-1">
+                          Rate your experience
+                        </p>
+                        <p className="text-sm text-gray-600 mb-3">
+                          Tap a star to rate
+                        </p>
+                        <div className="flex gap-1">
+                          {[1, 2, 3, 4, 5].map((i) => (
+                            <button
+                              key={i}
+                              type="button"
+                              onClick={() => setRating(i)}
+                              onMouseEnter={() => setHoverRating(i)}
+                              onMouseLeave={() => setHoverRating(0)}
+                              aria-label={`Rate ${i} star${i > 1 ? "s" : ""}`}
+                            >
+                              <Star
+                                className={`w-8 h-8 transition ${
+                                  i <= (hoverRating || rating)
+                                    ? "fill-yellow-400 text-yellow-400"
+                                    : "text-gray-300"
+                                }`}
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                          Your review
+                        </label>
+                        <textarea
+                          value={reviewComment}
+                          onChange={(e) => setReviewComment(e.target.value)}
+                          placeholder="Share your experience with our printing service..."
+                          rows={3}
+                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600 resize-none"
+                        />
                       </div>
                       <button
                         type="button"
                         onClick={handleSubmitReview}
-                        disabled={rating === 0}
-                        className="px-6 py-2 bg-purple-600 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-700 transition"
+                        disabled={rating === 0 || !reviewComment.trim()}
+                        className="w-full px-6 py-2 bg-purple-600 text-white rounded-lg font-medium disabled:bg-gray-300 disabled:cursor-not-allowed hover:bg-purple-700 transition flex items-center justify-center gap-2"
                       >
-                        Submit rating
+                        <Send className="w-4 h-4" />
+                        Submit review
                       </button>
-                    </>
+                    </div>
                   )}
                 </div>
               </div>
@@ -417,6 +443,74 @@ export default function SocialHub() {
                   <p className="text-xs text-gray-500 pt-2 border-t border-gray-200">
                     Mon–Sat, 9am–9pm. Closed public holidays.
                   </p>
+                </div>
+              </div>
+            )}
+
+            {/* About Us */}
+            {tab === "about" && (
+              <div className="max-w-3xl mx-auto">
+                <div className="space-y-8">
+                  <div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-4">
+                      About Printease
+                    </h3>
+                    <p className="text-gray-700 mb-4 leading-relaxed">
+                      Printease is Malaysia's premier online printing service dedicated to making professional printing accessible to everyone. We believe that quality printing shouldn't be complicated or expensive.
+                    </p>
+                    <p className="text-gray-700 leading-relaxed">
+                      Since our founding, we've helped thousands of customers bring their documents and designs to life with professional-grade prints. From students to businesses, we're committed to delivering excellence every time.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xl font-semibold text-gray-900 mb-4">
+                      Our Mission
+                    </h4>
+                    <p className="text-gray-700 leading-relaxed">
+                      To revolutionize the printing industry by providing fast, affordable, and high-quality printing services with unmatched customer support. We aim to make professional printing as simple as uploading a file.
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-xl font-semibold text-gray-900 mb-4">
+                      Why Choose Us?
+                    </h4>
+                    <ul className="space-y-3">
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Fast turnaround times — most orders ready in 2-4 hours</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Premium quality materials and professional equipment</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Competitive pricing with multiple payment options</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Excellent customer service with real-time order tracking</span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <div className="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center flex-shrink-0 text-xs font-bold">✓</div>
+                        <span className="text-gray-700">Convenient pickup location in Shah Alam</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="bg-purple-50 rounded-xl p-6 border border-purple-200">
+                    <h4 className="text-lg font-semibold text-gray-900 mb-4">
+                      Get to Know Our Team
+                    </h4>
+                    <p className="text-gray-700 mb-4">
+                      Our dedicated team of printing professionals is passionate about delivering exceptional results. With years of experience in the printing industry, we're committed to ensuring every order meets our high standards.
+                    </p>
+                    <p className="text-gray-700">
+                      Whether you have questions about your order or need advice on printing options, our friendly team is here to help. Reach out to us anytime!
+                    </p>
+                  </div>
                 </div>
               </div>
             )}

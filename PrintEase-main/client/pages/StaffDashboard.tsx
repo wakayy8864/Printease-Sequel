@@ -1,5 +1,5 @@
-import { Link, useNavigate } from "react-router-dom";
-import { Printer, LogOut, BarChart3, TrendingUp, Users, ShoppingCart } from "lucide-react";
+import { BarChart3, TrendingUp, Users, ShoppingCart } from "lucide-react";
+import StaffHeader from "../components/StaffHeader";
 import {
   LineChart,
   Line,
@@ -48,14 +48,6 @@ const revenueData = [
 const COLORS = ["#7c3aed", "#ec4899", "#f59e0b", "#10b981"];
 
 export default function StaffDashboard() {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem("userRole");
-    localStorage.removeItem("userName");
-    navigate("/");
-  };
-
   const stats = [
     {
       label: "Total Orders This Week",
@@ -88,36 +80,8 @@ export default function StaffDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-purple-600 rounded-lg flex items-center justify-center">
-              <Printer className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <span className="text-xl font-bold text-gray-900">Printease Analytics</span>
-              <p className="text-xs text-gray-600">Staff Dashboard</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/staff/orders"
-              className="px-4 py-2 text-gray-700 hover:text-gray-900 font-medium"
-            >
-              Order Management
-            </Link>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 px-4 py-2 text-gray-700 hover:text-gray-900"
-            >
-              <LogOut className="w-5 h-5" />
-              Logout
-            </button>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-gray-100">
+      <StaffHeader title="Printease Analytics" subtitle="Staff Dashboard" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Cards */}
